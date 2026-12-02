@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Parcel Tracking</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #111827;
+}
+
+.status {
+    background: #dcfce7;
+    color: #15803d;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.title h2 {
+    color: #111827;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.title p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.tracking-input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 16px;
+    margin: 10px 0;
+    outline: none;
+}
+
+.tracking-input:focus {
+    border-color: #2563eb;
+}
+
+.track-btn {
+    width: 100%;
+    padding: 15px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.track-btn:active {
+    background: #1d4ed8;
+}
+
+.result {
+    display: none;
+    margin-top: 20px;
+}
+
+.delivery-box {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+    padding: 22px;
+    border-radius: 15px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.delivery-box p {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+.delivery-box h1 {
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.delivery-box h3 {
+    font-size: 14px;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+.bus-area {
+    background: #eff6ff;
+    border-radius: 12px;
+    padding: 15px 0;
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+.bus {
+    font-size: 42px;
+    display: inline-block;
+    animation: moveBus 4s linear infinite;
+}
+
+.road {
+    height: 3px;
+    background: #cbd5e1;
+    margin-top: 5px;
+}
+
+@keyframes moveBus {
+    0% {
+        transform: translateX(-80px);
+    }
+
+    100% {
+        transform: translateX(420px);
+    }
+}
+
+.track-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #111827;
+}
+
+.timeline {
+    border-left: 3px solid #e2e8f0;
+    margin-left: 10px;
+    padding-left: 20px;
+}
+
+.step {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.step::before {
+    content: "";
+    position: absolute;
+    left: -29px;
+    top: 2px;
+    width: 15px;
+    height: 15px;
+    background: #22c55e;
+    border: 3px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #22c55e;
+}
+
+.step.pending::before {
+    background: white;
+    box-shadow: 0 0 0 2px #cbd5e1;
+}
+
+.step h4 {
+    color: #111827;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.step p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="logo">📦 ParcelTrack</div>
+        <div class="status">IN TRANSIT</div>
+    </div>
+
+    <div class="title">
+        <h2>Track Your Parcel</h2>
+        <p>
+            Enter your 12-digit tracking number
+            to check your parcel delivery status.
+        </p>
+    </div>
+
+    <input
+        type="text"
+        id="trackingNumber"
+        class="tracking-input"
+        placeholder="Enter 12-digit tracking number"
+        maxlength="12"
+        inputmode="numeric"
+        autocomplete="off"
+    >
+
+    <button class="track-btn" onclick="trackParcel()">
+        Track Parcel
+    </button>
+
+    <div class="result" id="result">
+
+        <div class="title">
+            <h2>Your parcel is on the way!</h2>
+            <p>
+                Your parcel has been dispatched
+                from Adilabad and is coming to your location.
+            </p>
+        </div>
+
+        <div class="delivery-box">
+            <p>EXPECTED DELIVERY</p>
+            <h1>Today by 9 PM</h1>
+            <h3>
+                Your parcel will arrive by
+                9:00 PM this evening.
+            </h3>
+        </div>
+
+        <div class="bus-area">
+            <div class="bus">🚌</div>
+            <div class="road"></div>
+        </div>
+
+        <div class="track-title">
+            Parcel Tracking Status
+        </div>
+
+        <div class="timeline">
+
+            <div class="step">
+                <h4>Parcel Dispatched</h4>
+                <p>Adilabad</p>
+                <p>Parcel has left Adilabad.</p>
+            </div>
+
+            <div class="step">
+                <h4>Your parcel is on the way</h4>
+                <p>Please wait</p>
+                <p>Your parcel is coming to your location.</p>
+            </div>
+
+            <div class="step pending">
+                <h4>Expected Delivery</h4>
+                <p>Today, before 9:00 PM</p>
+                <p>Your parcel will be delivered soon.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Thank you for choosing our service ❤️
+    </div>
+
+</div>
+
+<script>
+function trackParcel() {
+
+    const number = document
+        .getElementById("trackingNumber")
+        .value.trim();
+
+    const result = document
+        .getElementById("result");
+
+    if (!/^[0-9]{12}$/.test(number)) {
+
+        alert("Please enter a valid 12-digit tracking number.");
+
+        result.style.display = "none";
+
+        return;
+    }
+
+    result.style.display = "block";
+
+    result.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+</script>
+
+</body>
+</html>
